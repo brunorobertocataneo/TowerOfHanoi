@@ -10,7 +10,7 @@ class Program
 
     static void Main(string[] args)
     {
-        _columnSize = Math.Max(6, GetDiscWidth(DISCS_COUNT) + 2);
+        _columnSize = Math.Max("AUXILIARY".Length + 2, GetDiscWidth(DISCS_COUNT) + 2);
 
         HanoiTower algorithm = new HanoiTower(DISCS_COUNT);
         algorithm.MoveCompleted += Algorithm_Visualize;
@@ -65,10 +65,11 @@ class Program
         {
             int size = stack.ElementAt(y);
             int row = discsCount - (stack.Count - y);
-            int columnStart = margin + discsCount - size;
-            int columnEnd = columnStart + GetDiscWidth(size);
+            int width = GetDiscWidth(size);
+            int columnStart = margin + (_columnSize - width) / 2;
+            int columnEnd = columnStart + width;
 
-            for (int x = columnStart; x <= columnEnd; x++)
+            for (int x = columnStart; x < columnEnd; x++)
                 visualization[row][x] = '=';
         }
     }
